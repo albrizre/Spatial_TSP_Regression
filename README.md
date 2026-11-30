@@ -10,7 +10,7 @@ The scripts in `analysis/` are numbered and can be run individually from the rep
 
 - `01_generate_simulation.R`: Generates clustered, random and regular spatial instances.
 - `02_simulation.R`: Fits and compares the regression models on the main simulated dataset.
-- `03_generate_cluster_sensitivity.R`: Generates additional clustered instances for the sensitivity study.
+- `03_generate_cluster_sensitivity.R`: Generates clustered instances for the sensitivity study.
 - `04_cluster_sensitivity.R`: Evaluates the fitted models under different clustering parameters.
 
 **TSPLIB analysis and figures**
@@ -26,10 +26,9 @@ Install the required R packages once:
 install.packages(c("spatstat", "TSP", "ggplot2", "ggrepel", "MASS", "openxlsx"))
 ```
 
-The archived datasets and optimal tour lengths are included in `data/`.
-The 148 main-simulation and 360 sensitivity `.tsp` instances are provided as
-`data/main_simulation_tsp.zip` and `data/cluster_sensitivity_tsp.zip`.
-See `data/README.md` for their provenance and the reconstruction of 41 clustered instances. To reproduce the reported analyses, run:
+The datasets and optimal tour lengths are provided in `data/`, together with two archives containing the TSP instances: `main_simulation_tsp.zip` (148 instances) and `cluster_sensitivity_tsp.zip` (360 instances). See `data/README.md` for details.
+
+To reproduce the reported analyses, run:
 
 ```r
 source("analysis/02_simulation.R")
@@ -38,9 +37,7 @@ source("analysis/05_tsplib.R")
 source("analysis/06_figures.R")
 ```
 
-Scripts 01 and 03 implement the simulation designs and generate new instances;
-they are not needed to reanalyse the archived data and may not reproduce the
-exact original point patterns across spatstat versions. Shared functions are stored in `R/`, and results and figures are saved in `results/` and `figures/`, respectively.
+Scripts 01 and 03 describe the simulation designs; they are not required to run the analyses using the provided datasets. Shared functions are in `R/`, and outputs are saved in `results/` and `figures/`.
 
 ## Training and prediction functions
 
@@ -49,7 +46,7 @@ Two functions in `R/` support the application of the models to other instances:
 - `training_TSP_model.R`: Fits Models 1–3 using user-provided TSP instances and their **optimal tour lengths**.
 - `predict_tsp_optimal_length.R`: Predicts tour lengths and provides prediction intervals, using either a user-trained model or the supplied Model 3 fitted to the 77 TSPLIB instances.
 
-A working example of both functions is provided in `examples/train_and_predict.R`:
+An example is available in `examples/train_and_predict.R`:
 
 ```r
 source("examples/train_and_predict.R")

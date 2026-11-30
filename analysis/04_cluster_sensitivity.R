@@ -41,9 +41,6 @@ models <- list(SD = log(opt) ~ log(sd),
                n_logCE = log(opt) ~ log(n_sim) + log(R))
 fits <- lapply(models, lm, data = orig)
 smear <- sapply(fits, function(f) mean(exp(residuals(f))))
-# Descriptive gap between construction heuristics and the exact solution.
-gap <- 100 * (orig$opt_heuristic / orig$opt - 1)
-print(round(t(sapply(split(gap, orig$Type), summary)), 2))
 
 # Predict the new instances without refitting or estimating a new smearing factor.
 sens <- sens[sens$sd >= 1, ]

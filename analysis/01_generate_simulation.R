@@ -18,11 +18,13 @@ grid <- expand.grid(r = 1:10, n_exp = sizes)
 
 # Cauchy clustering, homogeneous Poisson and sequential inhibition.
 # The parameters are those of the original experiment (Section 3.1.1).
-# The realized sample size pp$n can differ from the target n.
+# The original Cauchy design did not condition on an exact point count.
+# Thus pp$n can differ from n (and independently generated patterns may
+# also vary across spatstat versions). The paper's data are in data/.
 simulate_pattern <- function(type, n) {
   repeat {
     pp <- switch(type,
-      clust = rCauchy(kappa = 5 / 100, scale = 0.25, mu = n / 5, win = W, n.cond = n),
+      clust = rCauchy(kappa = 5 / 100, scale = 0.25, mu = n / 5, win = W),
       hom = rpoispp(lambda = n / 100, win = W),
       reg = rSSI(r = r_dist[match(n, sizes)], win = W))
     if (pp$n >= 2) return(pp)

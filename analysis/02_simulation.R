@@ -28,7 +28,7 @@ tab_sim <- cv_table(E_sim, sim$type)
 paired_sim <- comparison_table(E_sim,
   list(c("SD", "SD_CE"), c("SD_class", "SD_class_CE"),
        c("SD_CE", "SD_class_CE"), c("n_only", "n_logCE"),
-       c("SD", "SD_n_CE"), c("n_logCE", "SD_n_CE")), sim$type)
+       c("SD", "SD_n_CE"), c("n_logCE", "SD_n_CE"),c("n_logCE", "n_logCE_SD")), sim$type)
 print(tab_sim)
 print(paired_sim)
 write.csv(tab_sim, "results/simulation_cv.csv", row.names = FALSE)
@@ -36,6 +36,7 @@ write.csv(paired_sim, "results/simulation_paired.csv", row.names = FALSE)
 
 # Full-sample fits for inference on regression coefficients, not CV accuracy.
 fits_sim <- lapply(models_sim, lm, data = sim)
+print(anova(fits_sim$n_logCE, fits_sim$n_logCE_SD))
 print(sapply(fits_sim, fit_stats))
 print(coef_table(fits_sim$SD_CE))
 print(coef_table(fits_sim$n_logCE))

@@ -16,7 +16,8 @@ models_sim <- list(
   n_only = log_opt ~ log_n,
   n_CE = log_opt ~ log_n + R,
   n_logCE = log_opt ~ log_n + log(R),
-  SD_n_CE = log_opt ~ log_sd + log_n + R
+  SD_n_CE = log_opt ~ log_sd + log_n + R, 
+  n_logCE_SD = log_opt ~ log_n + log(R) + log_sd
 )
 # Out-of-sample errors: the same stratified folds are used for every model.
 E_sim <- list()

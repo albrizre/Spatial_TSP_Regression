@@ -7,7 +7,7 @@ The CSV and RDA files contain the data used in the statistical analyses. The two
 - `simulated_instances.csv`: spatial covariates and heuristic tour lengths for 150 simulated instances.
 - `simulation_optima.csv`: optimal tour lengths. The analysis uses 148 instances satisfying the criterion SD >= 1.
 - `source/data_clust.rda`, `source/data_hom.rda` and `source/data_reg.rda`: data for clustered, random and regular patterns, respectively.
-- `source/results_concorde.xlsx`: reference tour lengths obtained with Concorde.
+- `source/results_concorde.xlsx`: optimal tour lengths obtained with Concorde or, for instances with at most 14 nodes, by dynamic programming.
 - `main_simulation_tsp.zip`: the 148 TSP instances included in the analysis, in TSPLIB distance-matrix format.
 
 ## Cluster sensitivity

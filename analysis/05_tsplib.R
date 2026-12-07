@@ -180,6 +180,7 @@ models <- list(
   SD_n_A_CEadd = log_opt ~ log_sd + log_n + log_A + R,
   BHH_CE = log_opt ~ log_sqnA * R,
   BHH_logCE = log_opt ~ log_sqnA + log(R),
+  BHH_logCE_SD = log_opt ~ log_sqnA + log(R) + log_sd,
   n_A_CE = log_opt ~ log_n + log_A + R,
   NN_sum = log_opt ~ log(SumMinP),
   NN_sum_scale = log_opt ~ log_sqnA + log(SumMinP),
@@ -217,7 +218,7 @@ pairs <- list(c("SD", "SD_CE"), c("BHH", "SD_CE"), c("n_A", "SD_CE"),
               c("SD_class", "SD_classXCE"), c("BHH", "BHH_CE"),
               c("BHH", "BHH_logCE"), c("n_A", "n_A_CE"),
               c("BHH_CE", "SD_n_A_CE"), c("n_A_CE", "SD_n_A_CE"),
-              c("SD_n_A_CEadd", "SD_n_A_CE"), c("SD_CE", "BHH_logCE"))
+              c("SD_n_A_CEadd", "SD_n_A_CE"), c("SD_CE", "BHH_logCE"), c("BHH_logCE", "BHH_logCE_SD"))
 
 tab_tsplib <- cv_table(E, dat$type)
 paired_tsplib <- comparison_table(E, pairs, dat$type)
@@ -235,6 +236,7 @@ print(anova(fits$SD_CE, fits$SD_class_CE))
 print(anova(fits$SD_class, fits$SD_class_CE))
 print(anova(fits$BHH, fits$BHH_CE))
 print(anova(fits$n_A_CE, fits$SD_n_A_CE))
+print(anova(fits$BHH_logCE, fits$BHH_logCE_SD))
 print(sapply(fits, AIC))
 print(sapply(fits, fit_stats))
 write.csv(coefficient_table(fits), "results/tsplib_coefficients.csv", row.names = FALSE)

@@ -218,7 +218,7 @@ pairs <- list(c("SD", "SD_CE"), c("BHH", "SD_CE"), c("n_A", "SD_CE"),
               c("SD_class", "SD_classXCE"), c("BHH", "BHH_CE"),
               c("BHH", "BHH_logCE"), c("n_A", "n_A_CE"),
               c("BHH_CE", "SD_n_A_CE"), c("n_A_CE", "SD_n_A_CE"),
-              c("SD_n_A_CEadd", "SD_n_A_CE"), c("SD_CE", "BHH_logCE"), c("BHH_logCE", "BHH_logCE_SD"))
+              c("SD_n_A_CEadd", "SD_n_A_CE"), c("SD_CE", "BHH_logCE"), c("BHH_logCE", "BHH_logCE_SD"), c("SD_CE", "SD_classXCE"))
 
 tab_tsplib <- cv_table(E, dat$type)
 paired_tsplib <- comparison_table(E, pairs, dat$type)
